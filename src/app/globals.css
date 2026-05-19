@@ -1,26 +1,100 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f4ee;
+  --foreground: #141414;
+  --muted-foreground: #66645f;
+  --gold: #b9924d;
+  --gold-light: #d6b36a;
+  --onyx: #090c12;
+  --dashboard: #f0eee8;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #090c12;
+  --foreground: #f7f4ee;
+  --muted-foreground: #a8a29a;
+  --gold: #d6b36a;
+  --gold-light: #f1d99d;
+  --onyx: #05070a;
+  --dashboard: #0d1117;
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-onyx: var(--onyx);
+  --color-dashboard: var(--dashboard);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--gold) 50%, transparent);
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  width: min(100% - 2rem, 1180px);
+  margin-inline: auto;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.surface-grid {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+
+.luxury-band {
+  background:
+    radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 28%),
+    linear-gradient(135deg, color-mix(in srgb, var(--background) 92%, var(--foreground)), var(--background));
+}
+
+.prose-editor .ProseMirror {
+  min-height: 20rem;
+  outline: none;
+}
+
+.prose-editor .ProseMirror p {
+  margin: 0.7rem 0;
+  color: var(--muted-foreground);
+  line-height: 1.75;
+}
+
+.prose-editor .ProseMirror h2 {
+  margin: 1.4rem 0 0.6rem;
+  font-family: var(--font-display), serif;
+  font-size: 1.8rem;
+  color: var(--foreground);
+}
+
+.prose-editor .ProseMirror ul {
+  margin-left: 1.2rem;
+  list-style: disc;
 }
